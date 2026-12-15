@@ -1,25 +1,140 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OMCprompts — Materiais práticos com IA</title>
-<meta name="description" content="PDFs práticos, prompts curados e materiais para trabalhar, criar e produzir melhor com inteligência artificial.">
-<meta name="theme-color" content="#0a0a0f">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<header class="site-header"><a class="brand" href="./">OMC<span>prompts</span></a><nav><a href="#catalogo">Catálogo</a><a href="#gratuitos">Gratuitos</a><a href="#parceiros">Parceiros</a><a href="#compras">Minhas compras</a></nav></header>
-<main>
-<section class="hero"><div class="eyebrow">BIBLIOTECA DIGITAL • MATERIAIS PRÁTICOS</div><h1>Transforme ideias em <span>resultados.</span></h1><p>Prompts curados e materiais digitais para trabalhar, criar e produzir melhor com inteligência artificial.</p><div class="hero-search"><span>⌕</span><input id="searchInput" type="search" placeholder="O que você deseja criar ou melhorar?" aria-label="Buscar materiais"></div><div class="hero-proof"><span>✓ Acesso digital</span><span>✓ Pagamento seguro</span><span>✓ Recuperação de compras</span></div></section>
-<section class="section" id="catalogo"><div class="section-head"><div><div class="eyebrow">EXPLORE A BIBLIOTECA</div><h2>Encontre seu próximo material</h2><p>Escolha uma área ou pesquise pelo que precisa.</p></div></div><div id="categoryFilters" class="filters"></div><div class="filters secondary"><button class="filter active" data-tier="all">Todos</button><button class="filter" data-tier="free">Gratuitos</button><button class="filter" data-tier="paid">Premium</button><select id="sortSelect" aria-label="Ordenar produtos"><option value="featured">Em destaque</option><option value="newest">Mais recentes</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option></select></div><div id="productGrid" class="product-grid"><div class="empty-state">Carregando materiais…</div></div></section>
-<section class="feature-band" id="gratuitos"><div><div class="eyebrow">COMECE SEM CUSTO</div><h2>Conheça antes de investir.</h2><p>Explore materiais gratuitos e descubra como aplicar os conteúdos na sua rotina.</p></div><a class="button button-light" href="#catalogo" id="freeCta">Ver materiais gratuitos</a></section>
-<section class="section trust-grid"><article><b>Conteúdo organizado</b><p>Materiais separados por objetivo, profissão e aplicação.</p></article><article><b>Compra digital</b><p>Finalize online e receba acesso ao material liberado.</p></article><article><b>Suporte</b><p>Precisa de ajuda? Entre em contato pelo canal informado na compra.</p></article></section>
-<section class="section purchase-section" id="compras"><div class="panel"><div class="eyebrow">SUA BIBLIOTECA</div><h2>Já comprou?</h2><p>Informe o e-mail utilizado na compra. Enviaremos um código de verificação para liberar seus downloads.</p><form id="accessRequestForm" class="inline-form"><input type="email" id="accessEmail" placeholder="seu@email.com" autocomplete="email" required><button class="button" type="submit">Enviar código</button></form><form id="accessVerifyForm" class="inline-form hidden"><input type="email" id="verifyEmail" placeholder="E-mail" required><input inputmode="numeric" pattern="[0-9]{6}" maxlength="6" id="accessCode" placeholder="Código de 6 dígitos" required><button class="button" type="submit">Verificar e acessar</button></form><div id="accessMessage" class="notice" aria-live="polite"></div><div id="downloadList" class="download-list"></div></div></section>
-<section class="section partner-section" id="parceiros"><div class="panel"><div class="eyebrow">PROGRAMA DE PARCEIROS</div><h2>Recomende. Divulgue. Ganhe.</h2><p>Cadastre seu interesse no programa. A equipe analisará os dados e retornará com as orientações para divulgação.</p><form id="partnerForm" class="form-grid"><input id="partnerName" placeholder="Nome completo" required><input id="partnerEmail" type="email" placeholder="E-mail" required><input id="partnerWhatsapp" placeholder="WhatsApp com DDD"><button class="button" type="submit">Enviar interesse</button></form><div id="partnerMessage" class="notice" aria-live="polite"></div><p class="fine-print">Percentuais, critérios de atribuição, prazo de validação e pagamento são definidos nos termos do programa. A indicação não garante comissão até a confirmação da venda.</p><div class="partner-login"><h3>Já é parceiro aprovado?</h3><p>Solicite um código de acesso no seu e-mail para consultar os resultados.</p><form id="partnerLoginRequest" class="inline-form"><input type="email" id="partnerLoginEmail" placeholder="E-mail cadastrado" required><button class="button button-light">Enviar código</button></form><form id="partnerLoginVerify" class="inline-form hidden"><input type="email" id="partnerVerifyEmail" placeholder="E-mail" required><input id="partnerOtp" inputmode="numeric" maxlength="6" placeholder="Código" required><button class="button">Acessar painel</button></form><div id="partnerStats" class="notice"></div></div></div></section>
-</main>
-<footer><a class="brand" href="./">OMC<span>prompts</span></a><p>© <span id="year"></span> OMCprompts. Todos os direitos reservados.</p><div><a href="politica-privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div></footer>
-<div id="modal" class="modal" aria-hidden="true"><div class="modal-backdrop" data-close></div><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" data-close aria-label="Fechar">×</button><div id="modalContent"></div></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="config.js"></script><script src="assets/pv-core.js"></script><script src="assets/pv-produto.js"></script><script src="assets/pv-checkout.js"></script><script src="assets/pv-entrega.js"></script><script src="assets/pv-parceiros.js"></script><script src="assets/app.js"></script>
-</body></html>
+// Deploy: supabase functions deploy omc-api
+// Secrets: MP_ACCESS_TOKEN, SITE_URL, SITE_ORIGIN, COMMISSION_PCT, PIX_NOTE (opcional)
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+const SITE = Deno.env.get("SITE_URL") ?? "https://omcxxiii.github.io/OMCprompts/";
+const COMM = Number(Deno.env.get("COMMISSION_PCT") ?? 30);
+const cors = {
+  "Access-Control-Allow-Origin": Deno.env.get("SITE_ORIGIN") ?? "https://omcxxiii.github.io",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Content-Type": "application/json",
+};
+const out = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: cors });
+const fail = (m: string, s = 400) => out({ error: m }, s);
+const str = (v: unknown, n = 120) => String(v ?? "").trim().slice(0, n);
+const mail = (v: unknown) => str(v, 160).toLowerCase();
+const isMail = (s: string) => /^\S+@\S+\.\S+$/.test(s);
+const rnd = (n: number) =>
+  Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => "ABCDEFGHJKMNPQRSTUVWXYZ23456789"[b % 31]).join("");
+const sign = async (bucket: string, path: string, secs: number) => {
+  const { data } = await db.storage.from(bucket).createSignedUrl(path, secs);
+  return data?.signedUrl ?? null;
+};
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+  try {
+    const b = await req.json();
+    switch (b.action) {
+      // visitante abriu o link de alguém: registra (1 por visitante/compartilhador/pack)
+      case "visit": {
+        const sharer = str(b.sharer, 64), visitor = str(b.visitor, 64);
+        if (!sharer || !visitor || sharer === visitor) return out({ ok: true });
+        await db.from("share_visits").upsert(
+          { pack_id: str(b.pack_id, 50), sharer, visitor },
+          { onConflict: "pack_id,sharer,visitor", ignoreDuplicates: true },
+        );
+        return out({ ok: true });
+      }
+      // PDF grátis: libera quando N visitantes distintos abriram o link do compartilhador
+      case "free_download": {
+        const id = str(b.pack_id, 50), sharer = str(b.sharer, 64);
+        const { data: p } = await db.from("prompt_packs").select("unlock_clicks,file_path")
+          .eq("id", id).eq("is_free", true).eq("active", true).maybeSingle();
+        if (!p?.file_path) return fail("PDF não encontrado", 404);
+        const { count } = await db.from("share_visits").select("*", { count: "exact", head: true })
+          .eq("pack_id", id).eq("sharer", sharer);
+        const need = p.unlock_clicks ?? 1, have = count ?? 0;
+        if (have < need) return out({ locked: true, have, need });
+        return out({ url: await sign("pdfs-gratis", p.file_path, 120) });
+      }
+      // cria pedido com preço do banco; Mercado Pago devolve link, Pix devolve código
+      case "checkout": {
+        const email = mail(b.email);
+        if (!isMail(email)) return fail("E-mail inválido");
+        const { data: p } = await db.from("prompt_packs").select("id,title,price")
+          .eq("id", str(b.pack_id, 50)).eq("is_free", false).eq("active", true).maybeSingle();
+        if (!p) return fail("Produto indisponível", 404);
+        let ref: string | null = null;
+        const rc = str(b.ref, 20).toUpperCase();
+        if (rc) {
+          const { data: pt } = await db.from("prompt_partners").select("code,email").eq("code", rc).maybeSingle();
+          if (pt && pt.email !== email) ref = pt.code; // bloqueia autoindicação
+        }
+        const method = b.method === "pix" ? "pix_manual" : "mercadopago";
+        const { data: o, error } = await db.from("prompt_orders")
+          .insert({ pack_id: p.id, email, amount: p.price, method, status: "pending", ref })
+          .select("id,access_code").single();
+        if (error || !o) return fail("Erro ao criar pedido", 500);
+        if (method === "pix_manual") return out({ order_id: o.id, access_code: o.access_code, amount: p.price });
+        const r = await fetch("https://api.mercadopago.com/checkout/preferences", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${Deno.env.get("MP_ACCESS_TOKEN")}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            items: [{ title: p.title, quantity: 1, unit_price: Number(p.price), currency_id: "BRL" }],
+            payer: { email },
+            external_reference: o.id,
+            notification_url: `${Deno.env.get("SUPABASE_URL")}/functions/v1/omc-webhook`,
+            back_urls: { success: `${SITE}?order=${o.id}&c=${o.access_code}`, pending: SITE, failure: SITE },
+            auto_return: "approved",
+          }),
+        });
+        const j = await r.json();
+        if (!r.ok || !j.init_point) return fail("Mercado Pago indisponível", 502);
+        return out({ init_point: j.init_point, order_id: o.id, access_code: o.access_code });
+      }
+      // recuperar compra: e-mail + código OU order_id + código; só pedidos pagos entregam PDF
+      case "recover": {
+        let q = db.from("prompt_orders").select("id,status,prompt_packs(title,file_path)")
+          .eq("access_code", str(b.code, 16).toUpperCase());
+        if (b.order_id) q = q.eq("id", str(b.order_id, 50));
+        else {
+          const e = mail(b.email);
+          if (!isMail(e)) return fail("E-mail inválido");
+          q = q.eq("email", e);
+        }
+        const { data, error } = await q;
+        if (error) return fail("Pedido não encontrado", 404);
+        const rows = data ?? [];
+        const items = [];
+        for (const o of rows.filter((x) => x.status === "paid")) {
+          const pk = Array.isArray(o.prompt_packs) ? o.prompt_packs[0] : o.prompt_packs;
+          const url = pk?.file_path ? await sign("pdfs-premium", pk.file_path, 300) : null;
+          if (url) items.push({ title: pk.title, url });
+        }
+        return out({ items, pending: rows.some((x) => x.status !== "paid") });
+      }
+      // cadastro de parceiro: código e chave gerados aqui, comissão definida pelo servidor
+      case "partner_signup": {
+        const name = str(b.name, 60), email = mail(b.email), pix = str(b.pix_key, 100);
+        if (!name || !isMail(email) || !pix) return fail("Dados incompletos");
+        const base = name.split(" ")[0].normalize("NFD").replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 6) || "PARC";
+        for (let i = 0; i < 5; i++) {
+          const { data, error } = await db.from("prompt_partners")
+            .insert({ code: base + rnd(4), name, email, whatsapp: str(b.whatsapp, 30), pix_key: pix, commission_pct: COMM })
+            .select("code,panel_key").single();
+          if (data) return out(data);
+          if (!String(error?.message).includes("duplicate")) break;
+        }
+        return fail("Não foi possível cadastrar", 500);
+      }
+      case "partner_stats": {
+        const { data: p } = await db.from("prompt_partners").select("code,name,commission_pct")
+          .eq("panel_key", str(b.panel_key, 64)).maybeSingle();
+        if (!p) return fail("Chave inválida", 404);
+        const { data: o } = await db.from("prompt_orders").select("amount,status").eq("ref", p.code);
+        const all = o ?? [], paid = all.filter((x) => x.status === "paid");
+        const total = paid.reduce((s, x) => s + Number(x.amount), 0);
+        return out({ name: p.name, code: p.code, sales: paid.length, pending: all.length - paid.length,
+          total, commission: (total * p.commission_pct) / 100 });
+      }
+      default:
+        return fail("Ação inválida");
+    }
+  } catch (_e) {
+    return fail("Erro interno", 500);
+  }
+});
+
+          
