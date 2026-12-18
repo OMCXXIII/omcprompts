@@ -125,7 +125,7 @@ function closeMod(){ $('#mod').classList.remove('on'); }
 function showMod(s){ $('#modBox').innerHTML='<button class="x" id="closeMod">×</button>'+s; $('#mod').classList.add('on'); $('#closeMod').onclick=closeMod; }
 async function load(){
  try {
-  packs=await rest('prompt_packs?select=id,title,category,description,pages,price,is_free,emoji,active&active=eq.true&order=created_at.desc');
+  packs=await rest('prompt_packs?select=id,title,category,description,pages,price,is_free,emoji,active,unlock_clicks&active=eq.true&order=created_at.desc');
   if(!Array.isArray(packs)) packs=[];
   if(!packs.length) $('#grid').innerHTML='<p class="mut">Ainda não há PDFs publicados. Cadastre os produtos na tabela prompt_packs do Supabase.</p>';
  } catch(e) {
